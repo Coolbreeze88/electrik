@@ -1,5 +1,18 @@
 # Electrik
 
+<p align="center"><img src="static/icon.png" width="96" alt="Electrik"></p>
+
+<p align="center">
+  <a href="https://github.com/Coolbreeze88/electrik/releases/latest"><img src="https://img.shields.io/github/v/release/Coolbreeze88/electrik?label=t%C3%A9l%C3%A9charger" alt="Dernière version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Coolbreeze88/electrik" alt="Licence GPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 et 11">
+  <img src="https://img.shields.io/badge/langues-FR%20%7C%20NL-1565c0" alt="Français et néerlandais">
+</p>
+
+> **English** — Electrik is a free, open-source (GPL-3.0) Windows app for Belgian electricians. It produces the electrical file required by the RGIE/AREI: single-line diagrams, position plans (drawn in the app or imported from PDF, image or DXF), bill of materials, panel labels and measurement sheet, with automatic numbering and built-in rule checks. Single- and three-phase networks, solar PV, EV chargers and heat pumps are supported. Interface in French and Dutch.
+
+![Schéma unifilaire généré à partir du tableau décrit à gauche](docs/unifilaire.png)
+
 Logiciel **libre et gratuit** pour Windows qui produit le dossier électrique d'une habitation (RGIE/AREI, Belgique) : **schémas unifilaires**, **plans de position**, liste de matériel, étiquettes du tableau et fiche de mesures. Interface en français et en néerlandais.
 
 On décrit le tableau dans le panneau de gauche (différentiels, circuits, points) et le schéma se dessine tout seul.
@@ -18,6 +31,8 @@ On décrit le tableau dans le panneau de gauche (différentiels, circuits, point
 - **liaisons de commande** interrupteur → points lumineux ;
 - **échelle** d'un plan importé (deux clics sur une distance connue) et position du **tableau** : Electrik en déduit la **longueur des câbles** et la **chute de tension**.
 
+![Plan de position dessiné dans l'application, avec les points reportés](docs/plan.png)
+
 **Dossier**
 - feuilles A4 paysage avec cadre à repères et **cartouche** (logo et coordonnées de l'installateur, adresse, propriétaire, organisme de contrôle, date et signature, folio) ;
 - **liste de matériel** exportable vers Excel (CSV) : différentiels, disjoncteurs, câbles, points, modules DIN ;
@@ -27,6 +42,8 @@ On décrit le tableau dans le panneau de gauche (différentiels, circuits, point
 - vérifications : calibre et section, conducteurs en triphasé, 8 points de prises maximum, 30 mA pour salles de bain et lave-linge / sèche-linge / lave-vaisselle, onduleur sur circuit dédié, chute de tension, mesures hors limites, points non reportés ;
 - **aide RGIE** intégrée ;
 - enregistrement des projets (`.elk`, du JSON qui contient aussi les plans), **sauvegarde automatique** et récupération après un plantage, export PDF de toutes les feuilles.
+
+![Liste de matériel, longueurs de câble et chutes de tension](docs/materiel.png)
 
 > Les vérifications et les calculs sont indicatifs. Electrik ne remplace ni le RGIE ni le contrôle par un organisme agréé.
 
