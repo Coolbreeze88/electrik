@@ -131,12 +131,26 @@ function rcdPaths(): [string, Rcd][] {
   return res;
 }
 
+// Icônes de la navigation latérale (tracés 24×24).
+const ICONS: Record<string, string> = {
+  uni: 'M4 4h16v16H4zM8 8v8M12 8v8M16 8v8M8 8h8',
+  plan: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
+  bom: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  meas: 'M4 20a8 8 0 1 1 16 0M12 20l4-6',
+  sim: 'M13 2 4 14h7l-1 8 9-12h-7z',
+  add: 'M12 5v14M5 12h14',
+  import: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+};
+const icon = (k: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
+
 function drawTabs() {
-  const tab = (v: number, label: string) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${esc(label)}</button>`;
-  tabs.innerHTML = [tab(UNI, t('Schéma unifilaire')), ...project.plans.map((pl, i) => tab(i, pl.name)), tab(BOM, t('Matériel')), tab(MEAS, t('Mesures')),
-    `<button data-cmd="blankPlan">${t('+ Plan vierge')}</button>`, `<button data-cmd="addPlan">${t('+ Importer un plan')}</button>`,
-    // Outil à part, hors du dossier électrique : à droite.
-    `<button data-view="${SIM}" class="tool-tab${view === SIM ? ' on' : ''}">⚡ ${esc(t('Simulation'))}</button>`].join('');
+  const tab = (v: number, k: string, label: string, cls = '') =>
+    `<button data-view="${v}" class="${cls}${view === v ? ' on' : ''}" title="${esc(label)}">${icon(k)}<span>${esc(label)}</span></button>`;
+  tabs.innerHTML = [tab(UNI, 'uni', t('Unifilaire')), ...project.plans.map((pl, i) => tab(i, 'plan', pl.name)), tab(BOM, 'bom', t('Matériel')), tab(MEAS, 'meas', t('Mesures')),
+    `<button data-cmd="blankPlan" class="add" title="${t('+ Plan vierge')}">${icon('add')}<span>${t('Plan vierge')}</span></button>`,
+    `<button data-cmd="addPlan" class="add" title="${t('+ Importer un plan')}">${icon('import')}<span>${t('Importer')}</span></button>`,
+    // Outil à part, hors du dossier électrique : en bas.
+    tab(SIM, 'sim', t('Simulation'), 'tool-tab')].join('');
 }
 
 function drawView() {

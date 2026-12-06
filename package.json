@@ -1,6 +1,6 @@
 {
   "name": "electrik",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Schémas unifilaires électriques (RGIE/AREI) – logiciel libre pour Windows",
   "author": "Nicolas Albrecht",
   "license": "GPL-3.0-only",
@@ -46,7 +46,10 @@
       "applicationId": "Electrik",
       "displayName": "Electrik",
       "backgroundColor": "#1565c0",
-      "languages": ["fr-BE", "nl-BE"]
+      "languages": [
+        "fr-BE",
+        "nl-BE"
+      ]
     },
     "nsis": {
       "oneClick": false,

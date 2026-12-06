@@ -20,7 +20,7 @@ export const NL: Record<string, string> = {
   'Nouveau': 'Nieuw', 'Ouvrir': 'Openen', 'Enregistrer': 'Opslaan', 'Enregistrer sous': 'Opslaan als',
   'Exporter en PDF': 'Exporteren naar PDF', 'Aide RGIE': 'Hulp AREI', 'Nouveau projet': 'Nieuw project',
   'Schéma unifilaire': 'Eendraadschema', '+ Plan vierge': '+ Leeg plan', '+ Importer un plan': '+ Plan importeren',
-  'Matériel': 'Materiaal', 'Mesures': 'Metingen', 'Fermer': 'Sluiten',
+  'Matériel': 'Materiaal', 'Unifilaire': 'Eendraad', 'Plan vierge': 'Leeg plan', 'Importer': 'Importeren', 'Mesures': 'Metingen', 'Fermer': 'Sluiten',
   // Éditeur
   'Projet': 'Project', 'Titre': 'Titel', 'Propriétaire': 'Eigenaar', 'Adresse installation': 'Adres installatie',
   'Organisme de contrôle': 'Keuringsorganisme', 'Date': 'Datum', 'Réseau': 'Net', 'Disjoncteur de branchement': 'Aansluitautomaat',

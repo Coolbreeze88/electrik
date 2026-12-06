@@ -8,26 +8,28 @@
 </head>
 <body>
   <header>
+    <span class="brand"><span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="#facc15" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Electrik</span>
+    <span id="file"></span>
+    <span class="sep"></span>
     <button data-cmd="new" data-t="Nouveau">Nouveau</button>
     <button data-cmd="open" title="Ctrl+O" data-t="Ouvrir">Ouvrir</button>
     <button data-cmd="save" title="Ctrl+S" data-t="Enregistrer">Enregistrer</button>
     <button data-cmd="saveAs" title="Ctrl+Maj+S" data-t="Enregistrer sous">Enregistrer sous</button>
-    <button data-cmd="pdf" data-t="Exporter en PDF">Exporter en PDF</button>
     <button data-cmd="help" data-t="Aide RGIE">Aide RGIE</button>
-    <span id="file"></span>
+    <button data-cmd="pdf" class="primary" data-t="Exporter en PDF">Exporter en PDF</button>
     <select id="lang" aria-label="Langue / Taal">
       <option value="fr">FR</option>
       <option value="nl">NL</option>
     </select>
   </header>
   <main>
+    <nav id="tabs" aria-label="Sections"></nav>
     <aside>
       <p id="loads"></p>
       <ul id="warnings" aria-live="polite"></ul>
       <div id="editor"></div>
     </aside>
     <section id="sheet">
-      <nav id="tabs"></nav>
       <div id="view-head"></div>
       <div id="view-body"></div>
     </section>
