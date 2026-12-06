@@ -1,6 +1,7 @@
 // Modèle de projet, vérifications, calculs et rendu SVG des feuilles. Pur (pas de DOM), donc testable sous Node.
 import { symbol } from './symbols.js';
 import { _, t } from './i18n.js';
+import { parseSim, type Sim } from './sim.js';
 
 export interface Device { id: string; kind: string; count: number; label: string; room: string }
 /** phase : '' (réseau 2 × 230 V), 'L1'… (phase-neutre, 3N × 400 V), 'L1-L2'… (entre phases, 3 × 230 V), '3P' ou '3P+N' (triphasé). power en W, 0 si inconnue. */
@@ -25,6 +26,8 @@ export interface Project {
   /** Liaisons de commande entre points (interrupteur → point lumineux), par id de Device. */
   links: [string, string][];
   measures: Measures;
+  /** Page de simulation des schémas de commande. */
+  sim: Sim;
 }
 
 /** Réseaux gérés et phases possibles pour un circuit sur chacun. */
@@ -85,7 +88,7 @@ export function newProject(): Project {
   return {
     ...Object.fromEntries(TEXT_FIELDS.map(k => [k, ''])) as Record<typeof TEXT_FIELDS[number], string>,
     title: t('Nouveau projet'), date: new Date().toISOString().slice(0, 10), network: '3N × 400 V', mainBreaker: 40,
-    plans: [], boards: [], links: [[sw.id, lamp1.id], [sw.id, lamp2.id]],
+    plans: [], boards: [], links: [[sw.id, lamp1.id], [sw.id, lamp2.id]], sim: { parts: [], wires: [] },
     measures: Object.fromEntries(MEASURES.map(k => [k, ''])) as unknown as Measures,
     root: {
       ...newRcd('4P', 300), children: [
@@ -161,6 +164,8 @@ export function parseProject(json: string): Project {
   if (!Array.isArray(p.links) || !p.links.every((l: any) => Array.isArray(l) && l.length === 2 && l.every(s => typeof s === 'string')))
     throw new Error('Liaisons invalides');
   p.measures = { ...Object.fromEntries(MEASURES.map(k => [k, ''])), ...p.measures };
+  p.sim = parseSim(p.sim ?? { parts: [], wires: [] });
+  if (!p.sim) throw new Error('Simulation invalide');
   if (!PHASES[p.network]) p.network = '2 × 230 V'; // anciennes versions : texte libre
   for (const c of letters(p).keys()) { c.curve ??= 'C'; c.ka ??= 3; c.phase ??= phasesOf(p)[0]; c.power ??= 0; }
   for (const r of allRcds(p)) { r.poles ??= isTri(p) ? '4P' : '2P'; r.tripMa ??= ''; r.tripMs ??= ''; }
@@ -581,6 +586,11 @@ export function renderSheets(p: Project, selected?: string): { uni: string[]; pl
       `${uni.length + i + 1}/${total}`, planBody(p, pl, selected), 'plan')),
     measures: hasMeasures ? [frame(p, t('Fiche de mesures'), `${total}/${total}`, measuresBody(p))] : [],
   };
+}
+
+/** Feuille A4 paysage d'un schéma de simulation : le dessin (svg) est mis à l'échelle de la zone de dessin. box : zone du dessin à montrer. */
+export function simSheet(p: Project, svg: string, box: number[]): string {
+  return frame(p, t('Schéma de simulation'), '1/1', `<svg class="sim print" x="${AX}" y="${AY}" width="${AW}" height="${AH}" viewBox="${box.join(' ')}">${svg}</svg>`);
 }
 
 /** Étiquettes à découper pour les rangées DIN du tableau (18 mm par module, 13 modules par rangée). */

@@ -43,6 +43,17 @@ On décrit le tableau dans le panneau de gauche (différentiels, circuits, point
 - **aide RGIE** intégrée ;
 - enregistrement des projets (`.elk`, du JSON qui contient aussi les plans), **sauvegarde automatique** et récupération après un plantage, export PDF de toutes les feuilles.
 
+**Simulation de schémas de commande**
+- page « Simulation » : on pose les appareils, on tire les fils et on manœuvre les commandes ; le montage réagit en direct (fils colorés selon la phase, relais qui collent, moteurs qui tournent), pour tester le câblage d'une installation industrielle avant de la réaliser ;
+- réseaux monophasé 230 V, bipolaire 2 × 230 V, triphasés 3 × 230 V, 3 × 400 V et 3N × 400 V, avec ou sans terre, à mettre sous tension ou à couper ; source continue 12 / 24 / 48 V, transformateurs 230 ou 400 V → 12 / 24 / 48 / 230 V, alimentation 230 V~ → 24 V⎓ ;
+- disjoncteurs 1P, 1P+N, 2P, 3P, 3P+N et 4P, interrupteur différentiel 2P / 4P 30 ou 300 mA, fusible, relais thermique, disjoncteur moteur, interrupteur-sectionneur, arrêt d'urgence ; contacts auxiliaires de disjoncteur (retour d'état) ;
+- interrupteur, va-et-vient, permutateur, boutons-poussoirs, capteurs (flotteur, thermostat, pressostat, fin de course, détecteur) ;
+- relais, contacteur, télérupteur, temporisés travail et repos, minuterie ; bobines de 12 à 400 V en alternatif, continu ou universel ; contacts séparés de leur bobine (représentation éclatée) et barres d'alimentation pour dessiner en échelle ;
+- entrées et sorties d'automate (contrôle du câblage des E/S, sortie forcée à la main), relais statique ;
+- lampes et voyants, sonnerie, résistance chauffante, électrovanne, moteurs monophasé et triphasé (sens de rotation), prise de terre, bornes et renvois de potentiel ; voltmètre et ampèremètre ;
+- défauts détectés : court-circuit (le disjoncteur déclenche, le fusible fond), défaut d'isolement (le différentiel déclenche, ou masse sous tension sans différentiel ou sans terre), surtension ou courant alternatif sur une bobine continue (elle grille ou vibre), phase manquante, sources reliées, montage qui oscille ;
+- zoom, déplacement de la vue et plein écran ; schéma enregistrable à part (.elksim) et export PDF en A4 paysage avec cartouche.
+
 ![Liste de matériel, longueurs de câble et chutes de tension](docs/materiel.png)
 
 > Les vérifications et les calculs sont indicatifs. Electrik ne remplace ni le RGIE ni le contrôle par un organisme agréé.

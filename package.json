@@ -1,6 +1,6 @@
 {
   "name": "electrik",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "Schémas unifilaires électriques (RGIE/AREI) – logiciel libre pour Windows",
   "author": "Nicolas Albrecht",
   "license": "GPL-3.0-only",
@@ -10,7 +10,7 @@
   "main": "dist/main.js",
   "scripts": {
     "start": "tsc && electron .",
-    "test": "tsc && node --test dist/schema.test.js",
+    "test": "tsc && node --test dist/schema.test.js dist/sim.test.js",
     "dist": "tsc && electron-builder --win nsis --publish never",
     "store": "tsc && electron-builder --win appx --publish never",
     "icons": "electron scripts/icons.mjs"

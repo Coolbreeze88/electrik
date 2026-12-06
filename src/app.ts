@@ -1,12 +1,13 @@
 // Interface (processus renderer) : éditeur à gauche ; unifilaire, plans, matériel et mesures à droite.
 import {
   allBoards, bom, cableRuns, check, cloneCircuit, esc, formatLoads, isTri, labelSheets, letters, newBlankPlan, newCircuit, newDevice, newProject,
-  newRcd, parseProject, phaseLoads, PHASES, phasesOf, PH, points, poles, prune, PW, renderSheets, ROOMS, setNetwork, TEMPLATES, toCsv, wallT,
+  newRcd, parseProject, phaseLoads, PHASES, phasesOf, PH, points, poles, prune, PW, renderSheets, ROOMS, setNetwork, simSheet, TEMPLATES, toCsv, wallT,
   type Circuit, type Plan, type Project, type Rcd, type Shape,
 } from './schema.js';
 import { SYMBOLS, symbol } from './symbols.js';
 import { _, getLang, setLang, t, type Lang } from './i18n.js';
 import { dxfToPlan } from './dxf.js';
+import { initSim, resetSim, simBody, simHead } from './simview.js';
 
 declare global {
   interface Window {
@@ -23,7 +24,7 @@ declare global {
   }
 }
 
-const UNI = -1, BOM = -2, MEAS = -3; // vues spéciales ; 0 et plus = index du plan
+const UNI = -1, BOM = -2, MEAS = -3, SIM = -4; // vues spéciales ; 0 et plus = index du plan
 
 let project: Project = newProject();
 let filePath: string | undefined;
@@ -133,12 +134,16 @@ function rcdPaths(): [string, Rcd][] {
 function drawTabs() {
   const tab = (v: number, label: string) => `<button data-view="${v}" class="${view === v ? 'on' : ''}">${esc(label)}</button>`;
   tabs.innerHTML = [tab(UNI, t('Schéma unifilaire')), ...project.plans.map((pl, i) => tab(i, pl.name)), tab(BOM, t('Matériel')), tab(MEAS, t('Mesures')),
-    `<button data-cmd="blankPlan">${t('+ Plan vierge')}</button>`, `<button data-cmd="addPlan">${t('+ Importer un plan')}</button>`].join('');
+    `<button data-cmd="blankPlan">${t('+ Plan vierge')}</button>`, `<button data-cmd="addPlan">${t('+ Importer un plan')}</button>`,
+    // Outil à part, hors du dossier électrique : à droite.
+    `<button data-view="${SIM}" class="tool-tab${view === SIM ? ' on' : ''}">⚡ ${esc(t('Simulation'))}</button>`].join('');
 }
 
 function drawView() {
   drawTabs();
+  document.body.classList.toggle('sim-mode', view === SIM); // le tableau électrique ne sert pas à la simulation
   if (view === BOM) return drawBom();
+  if (view === SIM) { viewBody.innerHTML = simBody(); return; }
   const sheets = renderSheets(project, tool === 'link' ? linkFrom : selected);
   if (view === MEAS) {
     viewBody.innerHTML = `<div class="pages">${sheets.measures.join('')}</div>`;
@@ -189,6 +194,7 @@ function drawBom() {
 
 function drawHead() {
   if (view === UNI) { viewHead.innerHTML = ''; return; }
+  if (view === SIM) { viewHead.innerHTML = simHead(); return; }
   if (view === BOM) {
     viewHead.innerHTML = `<div class="tools"><button data-cmd="exportBom">${t('Exporter (Excel / CSV)')}</button>
       <button data-cmd="labels">${t('Étiquettes du tableau (PDF)')}</button></div>`;
@@ -568,6 +574,7 @@ logoFile.addEventListener('change', () => {
 function clean(path: string | undefined) {
   filePath = path;
   dirty = false;
+  resetSim();
   window.api.autosave(null);
 }
 
@@ -662,6 +669,8 @@ try { saved = localStorage.getItem('lang'); } catch { /* stockage indisponible *
 applyLang(saved === 'nl' ? 'nl' : 'fr');
 if (getLang() === 'nl') project = newProject(); // exemple créé dans la bonne langue
 
+initSim(() => project.sim, s => { project.sim = s; }, () => changed(false), viewHead, viewBody,
+  (svg, box) => printPages([simSheet(project, svg, box)], `${project.title || 'schema'} - ${t('Simulation')}`));
 draw(true);
 
 // Récupération d'un projet non enregistré (plantage, fermeture forcée).
