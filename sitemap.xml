@@ -18,4 +18,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://electrik.micro-concepts.be/nl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://electrik.micro-concepts.be/en/"/>
   </url>
+  <url>
+    <loc>https://electrik.micro-concepts.be/legal/</loc>
+  </url>
 </urlset>
