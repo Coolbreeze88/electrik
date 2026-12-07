@@ -4,16 +4,17 @@
 
 <p align="center">
   <a href="https://github.com/Coolbreeze88/electrik/releases/latest"><img src="https://img.shields.io/github/v/release/Coolbreeze88/electrik?label=t%C3%A9l%C3%A9charger" alt="Dernière version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Coolbreeze88/electrik" alt="Licence GPL-3.0"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langues-FR%20%7C%20NL-1565c0" alt="Français et néerlandais">
 </p>
 
-> **English** — Electrik is a free, open-source (GPL-3.0) Windows app for Belgian electricians. It produces the electrical file required by the RGIE/AREI: single-line diagrams, position plans (drawn in the app or imported from PDF, image or DXF), bill of materials, panel labels and measurement sheet, with automatic numbering and built-in rule checks. Single- and three-phase networks, solar PV, EV chargers and heat pumps are supported. Interface in French and Dutch.
+> **English** — Electrik is a Windows app for Belgian electricians. It produces the electrical file required by the RGIE/AREI: single-line diagrams, position plans (drawn in the app or imported from PDF, image or DXF), bill of materials, panel labels and measurement sheet, with automatic numbering and built-in rule checks. Single- and three-phase networks, solar PV, EV chargers and heat pumps are supported. Interface in French and Dutch. Lifetime licence for 2 PCs, 14-day free trial.
 
 ![Schéma unifilaire généré à partir du tableau décrit à gauche](docs/unifilaire.png)
 
-Logiciel **libre et gratuit** pour Windows qui produit le dossier électrique d'une habitation (RGIE/AREI, Belgique) : **schémas unifilaires**, **plans de position**, liste de matériel, étiquettes du tableau et fiche de mesures. Interface en français et en néerlandais.
+Logiciel pour Windows qui produit le dossier électrique d'une habitation (RGIE/AREI, Belgique) : **schémas unifilaires**, **plans de position**, liste de matériel, étiquettes du tableau et fiche de mesures. Interface en français et en néerlandais.
+
+**199 € la licence à vie** pour 2 PC, mises à jour incluses pendant 1 an, **essai gratuit de 14 jours**.
 
 On décrit le tableau dans le panneau de gauche (différentiels, circuits, points) et le schéma se dessine tout seul.
 
@@ -64,41 +65,12 @@ On décrit le tableau dans le panneau de gauche (différentiels, circuits, point
 - **winget** : `winget install Coolbreeze88.Electrik`
 - **Installateur** : télécharger `Electrik-Setup-x.y.z.exe` dans les [Releases](https://github.com/Coolbreeze88/electrik/releases). Il n'est pas signé : au premier lancement, Windows affiche « Windows a protégé votre ordinateur » ; cliquer sur **Informations complémentaires** puis **Exécuter quand même**.
 
-Aucune installation ne demande de droits administrateur. [Confidentialité](PRIVACY.md) : aucune donnée n'est collectée.
-
-## Développer
-
-Il faut Node.js 22 ou plus récent.
-
-```sh
-npm install
-npm start      # lance l'application
-npm test       # tests
-npm run dist   # crée l'installateur dans release/
-npm run store  # crée le paquet Microsoft Store (.appx) dans release/
-npm run icons  # régénère les icônes depuis static/icon.svg
-```
-
-| Fichier | Rôle |
-|---|---|
-| `src/schema.ts` | modèle du projet, numérotation, vérifications, calculs et rendu SVG des feuilles (sans DOM, testé) |
-| `src/symbols.ts` | bibliothèque de symboles |
-| `src/i18n.ts` | traductions (les textes sont écrits en français dans le code ; un test vérifie qu'ils ont tous leur traduction NL) |
-| `src/dxf.ts` | conversion d'un plan DXF |
-| `src/app.ts` | interface : éditeur, onglets, outils de plan |
-| `src/main.ts` | processus Electron : fenêtre, fichiers, PDF, sauvegarde automatique, lecture DXF, mises à jour |
-| `static/index.html` | page et texte de l'aide RGIE (FR et NL) |
-
-### Publier une version
-
-1. Changer `version` dans `package.json`, committer et pousser.
-2. `git tag vX.Y.Z && git push origin vX.Y.Z` : GitHub Actions lance les tests, construit l'installateur, crée la release (avec `latest.yml` pour les mises à jour automatiques) et ouvre la pull request winget.
-3. `npm run store`, puis envoyer `release/Electrik X.Y.Z.appx` dans une nouvelle soumission sur [Partner Center](https://partner.microsoft.com/dashboard).
-
-Les manifestes de la première soumission winget sont dans [winget/](winget/).
-
-Les contributions sont bienvenues : nouveaux symboles, règles RGIE, traduction en allemand.
+Aucune installation ne demande de droits administrateur. [Confidentialité](PRIVACY.md) : aucune donnée de vos projets n'est envoyée.
 
 ## Licence
 
-[GPL-3.0](LICENSE). Electrik n'a aucun lien avec Trikker ni avec Bluebits.
+**199 € la licence à vie**, utilisable sur 2 PC, mises à jour incluses pendant 1 an. Chaque installation commence par un **essai gratuit de 14 jours**, sans carte bancaire ; la clé s'entre ensuite dans l'application (badge « Essai » en haut de la fenêtre). Voir le [contrat de licence](LICENSE).
+
+Ce dépôt sert à télécharger Electrik et à recevoir les mises à jour automatiques. Le code source n'est plus public ; les versions 0.1.0 à 0.2.2, publiées sous GPL-3.0, restent disponibles dans l'historique de ce dépôt et restent sous cette licence.
+
+Electrik n'a aucun lien avec Trikker ni avec Bluebits.
