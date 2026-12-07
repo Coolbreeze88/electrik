@@ -1,0 +1,27 @@
+# Electrik
+
+> Windows software for Belgian electricians that produces the electrical file required by the RGIE/AREI (Belgian electrical installation regulation): single-line diagrams, position plans, bill of materials, panel labels and measurement sheet, plus a control-circuit simulator. Published by Micro-Concepts SRL (Rochefort, Belgium). Interface in French, Dutch and English.
+
+- Price: €199 excluding VAT, one-time payment, lifetime licence for 2 PCs, updates included for 1 year. No subscription.
+- Free trial: 14 days, all features, no sign-up and no credit card.
+- Platform: Windows 10 and 11. Works offline (licence re-checked online about once a week, 30 days of offline grace).
+- Download: https://github.com/Coolbreeze88/electrik/releases/latest
+- Publisher: Micro-Concepts SRL, Rue de la Libération 12, 5580 Rochefort, Belgium, VAT BE 0442.243.586, https://micro-concepts.be
+
+## Features
+
+- Single-line diagram drawn automatically from the panel description: automatic numbering of circuits (A, B…) and points (A1, A2…), standard circuits, single- and three-phase networks (2 × 230 V, 3 × 230 V, 3N × 400 V), sub-panels.
+- Position plans: import PDF, image or DXF plans, or draw them; place each numbered point with one click; cable length and voltage drop.
+- RGIE/AREI checks: breaker rating vs cross-section, max. 8 socket points per circuit, 30 mA RCD for bathrooms and washing machines, dedicated circuits, voltage drop, unplaced points.
+- Solar PV, inverters, batteries, EV chargers and heat pumps (about 45 symbols).
+- Bill of materials (Excel/CSV export), printable panel labels, measurement sheet (earth resistance, insulation, continuity, RCD tests).
+- A4 PDF export with a title block (installer logo and details).
+- Control-circuit simulator: contactors, relays, timers, self-holding, PLC inputs/outputs, three-phase motors, meters; detects short circuits, insulation faults and wrongly supplied coils.
+
+## Pages
+
+- [Français](https://electrik.micro-concepts.be/): page principale en français
+- [Nederlands](https://electrik.micro-concepts.be/nl/): Nederlandstalige pagina
+- [English](https://electrik.micro-concepts.be/en/): English page
+- [Privacy policy](https://github.com/Coolbreeze88/electrik/blob/main/PRIVACY.md)
+- [Licence agreement](https://github.com/Coolbreeze88/electrik/blob/main/LICENSE)
