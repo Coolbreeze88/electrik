@@ -5,7 +5,7 @@
 - Price: €199 excluding VAT, one-time payment, lifetime licence for 2 PCs, updates included for 1 year. No subscription.
 - Free trial: 14 days, all features, no sign-up and no credit card.
 - Platform: Windows 10 and 11. Works offline (licence re-checked online about once a week, 30 days of offline grace).
-- Download: https://github.com/Coolbreeze88/electrik/releases/latest
+- Download: https://github.com/Coolbreeze88/electrik/releases/latest/download/Electrik-Setup.exe
 - Publisher: Micro-Concepts SRL, Rue de la Libération 12, 5580 Rochefort, Belgium, VAT BE 0442.243.586, https://micro-concepts.be
 
 ## Features
