@@ -72,5 +72,3 @@ Aucune installation ne demande de droits administrateur. [Confidentialité](PRIV
 **199 € HTVA la licence à vie**, utilisable sur 2 PC, mises à jour incluses pendant 1 an. Chaque installation commence par un **essai gratuit de 14 jours**, sans carte bancaire ; la clé s'entre ensuite dans l'application (badge « Essai » en haut de la fenêtre). Voir le [contrat de licence](LICENSE).
 
 Ce dépôt sert à télécharger Electrik et à recevoir les mises à jour automatiques. Le code source n'est plus public ; les versions 0.1.0 à 0.2.2, publiées sous GPL-3.0, restent disponibles dans l'historique de ce dépôt et restent sous cette licence.
-
-Electrik n'a aucun lien avec Trikker ni avec Bluebits.
