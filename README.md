@@ -14,7 +14,7 @@
 
 Logiciel pour Windows qui produit le dossier électrique d'une habitation (RGIE/AREI, Belgique) : **schémas unifilaires**, **plans de position**, liste de matériel, étiquettes du tableau et fiche de mesures. Interface en français et en néerlandais.
 
-**199 € la licence à vie** pour 2 PC, mises à jour incluses pendant 1 an, **essai gratuit de 14 jours**.
+**199 € HTVA la licence à vie** pour 2 PC, mises à jour incluses pendant 1 an, **essai gratuit de 14 jours**.
 
 On décrit le tableau dans le panneau de gauche (différentiels, circuits, points) et le schéma se dessine tout seul.
 
@@ -69,7 +69,7 @@ Aucune installation ne demande de droits administrateur. [Confidentialité](PRIV
 
 ## Licence
 
-**199 € la licence à vie**, utilisable sur 2 PC, mises à jour incluses pendant 1 an. Chaque installation commence par un **essai gratuit de 14 jours**, sans carte bancaire ; la clé s'entre ensuite dans l'application (badge « Essai » en haut de la fenêtre). Voir le [contrat de licence](LICENSE).
+**199 € HTVA la licence à vie**, utilisable sur 2 PC, mises à jour incluses pendant 1 an. Chaque installation commence par un **essai gratuit de 14 jours**, sans carte bancaire ; la clé s'entre ensuite dans l'application (badge « Essai » en haut de la fenêtre). Voir le [contrat de licence](LICENSE).
 
 Ce dépôt sert à télécharger Electrik et à recevoir les mises à jour automatiques. Le code source n'est plus public ; les versions 0.1.0 à 0.2.2, publiées sous GPL-3.0, restent disponibles dans l'historique de ce dépôt et restent sous cette licence.
 
