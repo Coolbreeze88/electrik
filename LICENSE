@@ -1,6 +1,8 @@
-Electrik - Contrat de licence d'utilisateur final
-Copyright (c) 2026 Micro-Concepts, Rue de la Libération 12, 5580 Rochefort, Belgique (TVA BE 0442.243.586).
-Tous droits réservés.
+Electrik - Contrat de licence d'utilisateur final / End-User Licence Agreement
+Copyright (c) 2026 Micro-Concepts SRL, Rue de la Libération 12, 5580 Rochefort, Belgique (TVA BE 0442.243.586).
+Tous droits réservés. All rights reserved.
+
+=== FRANÇAIS ===
 
 1. Licence. Une licence Electrik achetée donne le droit d'installer et d'utiliser le logiciel
    sur 2 ordinateurs au maximum, pour un usage personnel ou professionnel, sans limite de durée.
@@ -11,8 +13,26 @@ Tous droits réservés.
 4. Garantie. Le logiciel est fourni « tel quel ». Il aide à préparer le dossier électrique mais ne
    remplace ni le texte officiel du RGIE/AREI ni le contrôle par un organisme agréé : l'utilisateur
    reste responsable de la conformité de l'installation et des documents produits.
-5. Responsabilité. Dans les limites permises par la loi, Micro-Concepts n'est pas responsable des dommages
-   indirects liés à l'utilisation du logiciel ; sa responsabilité est limitée au prix payé.
+5. Responsabilité. Dans les limites permises par la loi, Micro-Concepts SRL n'est pas responsable des
+   dommages indirects liés à l'utilisation du logiciel ; sa responsabilité est limitée au prix payé.
 6. Droit applicable. Ce contrat est soumis au droit belge.
 
 Les versions 0.1.0 à 0.2.2, publiées auparavant sous licence GPL-3.0, restent sous cette licence.
+
+=== ENGLISH ===
+
+1. Licence. A purchased Electrik licence grants the right to install and use the software on
+   up to 2 computers, for personal or professional use, with no time limit.
+   Updates are included for 1 year from the date of purchase.
+2. Trial. The software may be used free of charge for 14 days for evaluation.
+3. Restrictions. You may not copy, resell, rent, distribute, modify, decompile or circumvent
+   the licensing system of the software, except to the extent permitted by law.
+4. Warranty. The software is provided "as is". It helps prepare the electrical file but replaces
+   neither the official RGIE/AREI text nor the inspection by an accredited body: the user remains
+   responsible for the compliance of the installation and of the documents produced.
+5. Liability. To the extent permitted by law, Micro-Concepts SRL is not liable for indirect damages
+   arising from the use of the software; its liability is limited to the price paid.
+6. Governing law. This agreement is governed by Belgian law. In case of discrepancy between the
+   two versions, the French version prevails.
+
+Versions 0.1.0 to 0.2.2, previously published under the GPL-3.0 licence, remain under that licence.

@@ -5,14 +5,14 @@
 <p align="center">
   <a href="https://github.com/Coolbreeze88/electrik/releases/latest"><img src="https://img.shields.io/github/v/release/Coolbreeze88/electrik?label=t%C3%A9l%C3%A9charger" alt="Dernière version"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 et 11">
-  <img src="https://img.shields.io/badge/langues-FR%20%7C%20NL-1565c0" alt="Français et néerlandais">
+  <img src="https://img.shields.io/badge/langues-FR%20%7C%20NL%20%7C%20EN-1565c0" alt="Français, néerlandais et anglais">
 </p>
 
-> **English** — Electrik is a Windows app for Belgian electricians. It produces the electrical file required by the RGIE/AREI: single-line diagrams, position plans (drawn in the app or imported from PDF, image or DXF), bill of materials, panel labels and measurement sheet, with automatic numbering and built-in rule checks. Single- and three-phase networks, solar PV, EV chargers and heat pumps are supported. Interface in French and Dutch. Lifetime licence for 2 PCs, 14-day free trial.
+> **English** — Electrik is a Windows app for Belgian electricians. It produces the electrical file required by the RGIE/AREI: single-line diagrams, position plans (drawn in the app or imported from PDF, image or DXF), bill of materials, panel labels and measurement sheet, with automatic numbering and built-in rule checks. Single- and three-phase networks, solar PV, EV chargers and heat pumps are supported. Interface in English, French and Dutch. Published by Micro-Concepts SRL (Belgium). Lifetime licence for 2 PCs, 14-day free trial.
 
 ![Schéma unifilaire généré à partir du tableau décrit à gauche](docs/unifilaire.png)
 
-Logiciel pour Windows qui produit le dossier électrique d'une habitation (RGIE/AREI, Belgique) : **schémas unifilaires**, **plans de position**, liste de matériel, étiquettes du tableau et fiche de mesures. Interface en français et en néerlandais.
+Logiciel pour Windows qui produit le dossier électrique d'une habitation (RGIE/AREI, Belgique) : **schémas unifilaires**, **plans de position**, liste de matériel, étiquettes du tableau et fiche de mesures. Interface en français, néerlandais et anglais.
 
 **199 € HTVA la licence à vie** pour 2 PC, mises à jour incluses pendant 1 an, **essai gratuit de 14 jours**.
 
